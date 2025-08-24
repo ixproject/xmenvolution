@@ -1,0 +1,564 @@
+# X-Men Revolution - Site Clone
+
+## Estrutura HTML Base
+
+```html
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>X-Men Revolution - Instituto Xavier</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar Navigation -->
+        <nav class="sidebar">
+            <div class="logo">
+                <h1>X-MEN REVOLUTION</h1>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="#inicio">Início</a></li>
+                <li class="dropdown">
+                    <a href="#guias">Guias</a>
+                    <ul class="submenu">
+                        <li><a href="#criacao-personagem">Criação de Personagem</a></li>
+                        <li><a href="#interpretacao">Interpretação</a></li>
+                        <li><a href="#combates">Regras de Combates</a></li>
+                        <li><a href="#mortes">Sistema de Mortes</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#nucleos">Núcleos</a>
+                    <ul class="submenu">
+                        <li><a href="#novos-mutantes">Novos Mutantes</a></li>
+                        <li><a href="#x-factor">X-Factor</a></li>
+                        <li><a href="#x-force">X-Force</a></li>
+                    </ul>
+                </li>
+                <li class="dropdown">
+                    <a href="#poderes">Poderes</a>
+                    <ul class="submenu">
+                        <li><a href="#cineticos">Cinéticos</a></li>
+                        <li><a href="#psiquicos">Psíquicos</a></li>
+                        <li><a href="#fisicos">Físicos</a></li>
+                        <li><a href="#misticos">Místicos</a></li>
+                    </ul>
+                </li>
+                <li><a href="#subespecies">Subespécies</a></li>
+            </ul>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="content">
+            <!-- Seção Início -->
+            <section id="inicio" class="section active">
+                <header class="section-header">
+                    <h1>INSTITUTO XAVIER</h1>
+                </header>
+                <div class="content-body">
+                    <p>O Instituto Xavier Para Jovens Superdotados dá as mais cordiais boas-vindas aos seus novos estudantes. Cientes do crescimento da raça mutante que vêm se perpetuando já há alguns anos, estamos aqui para nos unir e criar uma corrente de suporte que acenderá a chama da esperança para um futuro melhor. Esperamos que todos se sintam em casa e estejam preparados. As aulas estão prestes a começar.</p>
+                    
+                    <div class="faq-section">
+                        <h2>F.A.Q.</h2>
+                        <div class="faq-item">
+                            <h3>I. O que é o X-Men: Revolution?</h3>
+                            <p>É a continuação direta do RPG X-Men: Evolution, que aconteceu em abril de 2024 e foi inspirado principalmente na série animada de mesmo nome. Revolution se passa dez anos após os eventos do projeto anterior...</p>
+                        </div>
+                        <!-- Adicionar outros FAQs aqui -->
+                    </div>
+                </div>
+            </section>
+
+            <!-- Seção Núcleos -->
+            <section id="nucleos" class="section">
+                <header class="section-header">
+                    <h1>NÚCLEOS</h1>
+                </header>
+                <div class="nucleos-grid">
+                    <div class="nucleo-card" id="novos-mutantes">
+                        <h2>NOVOS MUTANTES</h2>
+                        <p>Fundados originalmente por Bastien Ducasse, os Novos Mutantes herdaram o legado da equipe conduzida por Dwight Remington...</p>
+                    </div>
+                    <div class="nucleo-card" id="x-factor">
+                        <h2>X-FACTOR</h2>
+                        <p>Formado pelos primeiros membros dos X-Men, pois acreditavam que aquela equipe correspondia ao sonho de seu mentor...</p>
+                    </div>
+                    <div class="nucleo-card" id="x-force">
+                        <h2>X-FORCE</h2>
+                        <p>Diferentemente das demais agremiações dos X-Men, que atuam como embaixadores da convivência...</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Sistema de Poderes -->
+            <section id="poderes" class="section">
+                <header class="section-header">
+                    <h1>PODERES</h1>
+                </header>
+                <div class="poderes-search">
+                    <input type="text" id="search-poderes" placeholder="Buscar poderes...">
+                    <div class="category-filter">
+                        <button class="filter-btn active" data-category="all">Todos</button>
+                        <button class="filter-btn" data-category="cineticos">Cinéticos</button>
+                        <button class="filter-btn" data-category="psiquicos">Psíquicos</button>
+                        <button class="filter-btn" data-category="fisicos">Físicos</button>
+                        <button class="filter-btn" data-category="misticos">Místicos</button>
+                    </div>
+                </div>
+                <div class="poderes-grid" id="poderes-container">
+                    <!-- Poderes serão carregados aqui via JavaScript -->
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+```
+
+## CSS Stylesheet (style.css)
+
+```css
+/* Reset e Base */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Arial', sans-serif;
+    background-color: #001122;
+    color: #ffffff;
+    line-height: 1.6;
+}
+
+.container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* Sidebar Navigation */
+.sidebar {
+    width: 280px;
+    background: linear-gradient(180deg, #1a2332 0%, #0d1419 100%);
+    padding: 20px;
+    border-right: 2px solid #2a3441;
+    position: fixed;
+    height: 100vh;
+    overflow-y: auto;
+}
+
+.logo h1 {
+    color: #64b5f6;
+    font-size: 1.5rem;
+    text-align: center;
+    margin-bottom: 30px;
+    padding-bottom: 15px;
+    border-bottom: 2px solid #2a3441;
+}
+
+.nav-menu {
+    list-style: none;
+}
+
+.nav-menu > li {
+    margin-bottom: 10px;
+}
+
+.nav-menu a {
+    color: #b0bec5;
+    text-decoration: none;
+    padding: 12px 15px;
+    display: block;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    font-weight: 500;
+}
+
+.nav-menu a:hover {
+    background-color: #2a3441;
+    color: #64b5f6;
+    transform: translateX(5px);
+}
+
+.dropdown .submenu {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease;
+    background-color: #1a2332;
+    margin-left: 15px;
+    border-radius: 6px;
+}
+
+.dropdown:hover .submenu {
+    max-height: 200px;
+}
+
+.submenu li a {
+    padding: 8px 12px;
+    font-size: 0.9rem;
+    color: #90a4ae;
+}
+
+/* Main Content */
+.content {
+    flex: 1;
+    margin-left: 280px;
+    padding: 40px;
+}
+
+.section {
+    display: none;
+}
+
+.section.active {
+    display: block;
+}
+
+.section-header h1 {
+    font-size: 2.5rem;
+    color: #64b5f6;
+    margin-bottom: 20px;
+    text-align: center;
+    text-transform: uppercase;
+    letter-spacing: 2px;
+}
+
+.content-body {
+    background: rgba(42, 52, 65, 0.3);
+    padding: 30px;
+    border-radius: 10px;
+    border: 1px solid #2a3441;
+}
+
+/* FAQ Section */
+.faq-section {
+    margin-top: 30px;
+}
+
+.faq-item {
+    background: rgba(26, 35, 50, 0.5);
+    margin-bottom: 15px;
+    border-radius: 8px;
+    border-left: 4px solid #64b5f6;
+    overflow: hidden;
+}
+
+.faq-item h3 {
+    background: rgba(100, 181, 246, 0.1);
+    padding: 15px 20px;
+    color: #64b5f6;
+    cursor: pointer;
+    transition: background 0.3s ease;
+}
+
+.faq-item h3:hover {
+    background: rgba(100, 181, 246, 0.2);
+}
+
+.faq-item p {
+    padding: 20px;
+    color: #b0bec5;
+    line-height: 1.8;
+}
+
+/* Núcleos Grid */
+.nucleos-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 30px;
+    margin-top: 30px;
+}
+
+.nucleo-card {
+    background: linear-gradient(135deg, #1a2332 0%, #0d1419 100%);
+    padding: 30px;
+    border-radius: 12px;
+    border: 1px solid #2a3441;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.nucleo-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 30px rgba(100, 181, 246, 0.2);
+}
+
+.nucleo-card h2 {
+    color: #64b5f6;
+    margin-bottom: 15px;
+    font-size: 1.5rem;
+    text-transform: uppercase;
+}
+
+/* Sistema de Poderes */
+.poderes-search {
+    margin-bottom: 30px;
+}
+
+#search-poderes {
+    width: 100%;
+    padding: 15px;
+    background: rgba(26, 35, 50, 0.7);
+    border: 2px solid #2a3441;
+    border-radius: 8px;
+    color: #ffffff;
+    font-size: 1rem;
+    margin-bottom: 15px;
+}
+
+#search-poderes:focus {
+    outline: none;
+    border-color: #64b5f6;
+}
+
+.category-filter {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.filter-btn {
+    padding: 10px 20px;
+    background: rgba(26, 35, 50, 0.7);
+    border: 2px solid #2a3441;
+    border-radius: 6px;
+    color: #b0bec5;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.filter-btn:hover,
+.filter-btn.active {
+    background: #64b5f6;
+    color: #001122;
+    border-color: #64b5f6;
+}
+
+.poderes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 20px;
+}
+
+.poder-card {
+    background: rgba(26, 35, 50, 0.5);
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #64b5f6;
+    transition: transform 0.3s ease;
+}
+
+.poder-card:hover {
+    transform: translateY(-3px);
+}
+
+.poder-card h3 {
+    color: #64b5f6;
+    margin-bottom: 10px;
+}
+
+.poder-card .nivel {
+    background: rgba(100, 181, 246, 0.2);
+    padding: 5px 10px;
+    border-radius: 4px;
+    font-size: 0.8rem;
+    color: #64b5f6;
+    display: inline-block;
+    margin-bottom: 10px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .container {
+        flex-direction: column;
+    }
+    
+    .sidebar {
+        position: relative;
+        width: 100%;
+        height: auto;
+    }
+    
+    .content {
+        margin-left: 0;
+        padding: 20px;
+    }
+    
+    .nucleos-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .category-filter {
+        justify-content: center;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.section.active {
+    animation: fadeIn 0.5s ease-in-out;
+}
+
+/* Scrollbar customizada */
+::-webkit-scrollbar {
+    width: 8px;
+}
+
+::-webkit-scrollbar-track {
+    background: #1a2332;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #64b5f6;
+    border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #42a5f5;
+}
+```
+
+## JavaScript (script.js)
+
+```javascript
+// Dados dos poderes (exemplo baseado no site original)
+const poderes = [
+    {
+        nome: "Absorção Solar",
+        categoria: "cineticos",
+        nivel: 20,
+        descricao: "O mutante nasceu com a capacidade de absorver a radiação solar...",
+        usuarios: ["ZARAKICAEL VIEIRA", "HARRISON LYNCH"]
+    },
+    {
+        nome: "Aceleração Molecular", 
+        categoria: "cineticos",
+        nivel: 20,
+        descricao: "Possui uma habilidade única de interagir com as moléculas...",
+        usuarios: ["JEREMIAH FEARS", "LUCIEN MOREAU"]
+    },
+    {
+        nome: "Aerocinese",
+        categoria: "cineticos", 
+        nivel: 15,
+        descricao: "O poder de controlar os ventos transcende o domínio das correntes aéreas...",
+        usuarios: ["YASMINE"]
+    }
+    // Adicionar todos os outros poderes aqui
+];
+
+// Navegação do site
+document.addEventListener('DOMContentLoaded', function() {
+    // Navigation links
+    const navLinks = document.querySelectorAll('.nav-menu a[href^="#"]');
+    const sections = document.querySelectorAll('.section');
+    
+    navLinks.forEach(link => {
+        link.addEventListener('click', function(e) {
+            e.preventDefault();
+            const targetId = this.getAttribute('href').substring(1);
+            const targetSection = document.getElementById(targetId);
+            
+            if (targetSection) {
+                // Hide all sections
+                sections.forEach(section => section.classList.remove('active'));
+                // Show target section
+                targetSection.classList.add('active');
+                
+                // Update active nav link
+                navLinks.forEach(l => l.classList.remove('active'));
+                this.classList.add('active');
+            }
+        });
+    });
+    
+    // Carregar poderes
+    renderPoderes(poderes);
+    
+    // Sistema de busca
+    const searchInput = document.getElementById('search-poderes');
+    const filterBtns = document.querySelectorAll('.filter-btn');
+    
+    searchInput.addEventListener('input', function() {
+        const searchTerm = this.value.toLowerCase();
+        const activeCategory = document.querySelector('.filter-btn.active').dataset.category;
+        filterPoderes(searchTerm, activeCategory);
+    });
+    
+    filterBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            filterBtns.forEach(b => b.classList.remove('active'));
+            this.classList.add('active');
+            
+            const searchTerm = searchInput.value.toLowerCase();
+            const category = this.dataset.category;
+            filterPoderes(searchTerm, category);
+        });
+    });
+});
+
+function renderPoderes(poderesArray) {
+    const container = document.getElementById('poderes-container');
+    container.innerHTML = '';
+    
+    poderesArray.forEach(poder => {
+        const poderCard = document.createElement('div');
+        poderCard.className = 'poder-card';
+        poderCard.dataset.category = poder.categoria;
+        
+        poderCard.innerHTML = `
+            <h3>${poder.nome}</h3>
+            <span class="nivel">Nível ${poder.nivel}</span>
+            <p>${poder.descricao}</p>
+            ${poder.usuarios ? `<div class="usuarios">Usuários: ${poder.usuarios.join(', ')}</div>` : ''}
+        `;
+        
+        container.appendChild(poderCard);
+    });
+}
+
+function filterPoderes(searchTerm, category) {
+    let filtered = poderes;
+    
+    if (category !== 'all') {
+        filtered = filtered.filter(poder => poder.categoria === category);
+    }
+    
+    if (searchTerm) {
+        filtered = filtered.filter(poder => 
+            poder.nome.toLowerCase().includes(searchTerm) ||
+            poder.descricao.toLowerCase().includes(searchTerm)
+        );
+    }
+    
+    renderPoderes(filtered);
+}
+
+// FAQ expandable functionality
+document.addEventListener('click', function(e) {
+    if (e.target.matches('.faq-item h3')) {
+        const faqItem = e.target.parentElement;
+        const content = faqItem.querySelector('p');
+        
+        if (content.style.display === 'none' || !content.style.display) {
+            content.style.display = 'block';
+        } else {
+            content.style.display = 'none';
+        }
+    }
+});
+```
